@@ -38,6 +38,7 @@ jobs:
             -DANDROID_ABI=${{ matrix.abi }} \
             -DANDROID_PLATFORM=android-21 \
             -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_CLIENT=OFF \
             -DCMAKE_INSTALL_PREFIX="$PWD/dist/${{ matrix.abi }}" \
             -B build-${{ matrix.abi }} -S .
           cmake --build build-${{ matrix.abi }} --target all --parallel
